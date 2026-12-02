@@ -1,0 +1,98 @@
+@host = http://localhost:5080
+
+### RF01 - Cadastre a primeira questão (ID 1)
+POST {{host}}/questoes
+Content-Type: application/json
+
+{
+  "disciplina": "POO II",
+  "conteudo": "SOLID",
+  "enunciado": "Qual princípio sugere uma responsabilidade por classe?",
+  "alternativas": [
+    { "texto": "Responsabilidade Única", "correta": true },
+    { "texto": "Inversão de Dependência", "correta": false },
+    { "texto": "Aberto-Fechado", "correta": false }
+  ]
+}
+
+### RF01 - Cadastre a segunda questão (ID 2)
+POST {{host}}/questoes
+Content-Type: application/json
+
+{
+  "disciplina": "POO II",
+  "conteudo": "Design Patterns",
+  "enunciado": "Qual padrão encapsula algoritmos intercambiáveis?",
+  "alternativas": [
+    { "texto": "Singleton", "correta": false },
+    { "texto": "Strategy", "correta": true }
+  ]
+}
+
+### RF01 - Cadastre a terceira questão (ID 3)
+POST {{host}}/questoes
+Content-Type: application/json
+
+{
+  "disciplina": "POO II",
+  "conteudo": "SOLID",
+  "enunciado": "O que significa DIP?",
+  "alternativas": [
+    { "texto": "Princípio da Inversão de Dependência", "correta": true },
+    { "texto": "Princípio da Interface Única", "correta": false }
+  ]
+}
+
+### RF02 - Consultar questão (HTTP 200)
+GET {{host}}/questoes/1
+
+### RF03 - Listar por disciplina (HTTP 200)
+GET {{host}}/questoes?disciplina=POO%20II
+
+### RF03 - Listar por disciplina e conteúdo (HTTP 200)
+GET {{host}}/questoes?disciplina=POO%20II&conteudo=SOLID
+
+### RF04 - Gerar prova com 2 questões (HTTP 201)
+POST {{host}}/provas
+Content-Type: application/json
+
+{
+  "nome": "Avaliação A1",
+  "disciplina": "POO II",
+  "conteudos": ["SOLID", "Design Patterns"],
+  "numeroQuestoes": 2
+}
+
+### RF05 - Consultar prova (ID 1) e verificar mesma ordem
+GET {{host}}/provas/1
+
+### RN01 - Questão inválida (HTTP 400)
+POST {{host}}/questoes
+Content-Type: application/json
+
+{
+  "disciplina": "POO II",
+  "conteudo": "SOLID",
+  "enunciado": "Questão inválida: nenhuma correta",
+  "alternativas": [
+    { "texto": "Opção A", "correta": false },
+    { "texto": "Opção B", "correta": false }
+  ]
+}
+
+### RN02 - Quantidade insuficiente (HTTP 422; disponíveis: 3)
+POST {{host}}/provas
+Content-Type: application/json
+
+{
+  "nome": "Avaliação impossível",
+  "disciplina": "POO II",
+  "conteudos": ["SOLID", "Design Patterns"],
+  "numeroQuestoes": 10
+}
+
+### RN06 - Questão inexistente (HTTP 404)
+GET {{host}}/questoes/999
+
+### RN06 - Prova inexistente (HTTP 404)
+GET {{host}}/provas/999
